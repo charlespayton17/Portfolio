@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Chen — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ff-sans: 'DM Sans', system-ui, sans-serif;
+      --ff-mono: 'DM Mono', monospace;
+      --accent: #1A56DB;
+      --accent-soft: rgba(26,86,219,0.08);
+      --bg: #ffffff;
+      --bg-secondary: #f6f6f4;
+      --text-primary: #111110;
+      --text-secondary: #5a5a57;
+      --text-tertiary: #9a9a96;
+      --border: rgba(0,0,0,0.12);
+      --border-hover: rgba(0,0,0,0.28);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --bg-secondary: #1c1c1a;
+        --text-primary: #f0efeb;
+        --text-secondary: #9a9a96;
+        --text-tertiary: #5a5a57;
+        --border: rgba(255,255,255,0.12);
+        --border-hover: rgba(255,255,255,0.28);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pf {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 3.5rem;
+    }
+    .nav-name {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero { margin-bottom: 4.5rem; }
+    .hero-tag {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 400;
+      padding: 9px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 0.5px solid;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+    .btn-ghost:hover { background: var(--bg-secondary); }
+
+    /* SECTIONS */
+    section { margin-bottom: 4rem; }
+    .section-label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      transition: border-color 0.15s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .project-card:hover { border-color: var(--border-hover); }
+    .project-card:hover .proj-arrow { opacity: 1; transform: translate(2px, -2px); }
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .proj-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .proj-arrow {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      opacity: 0;
+      transition: all 0.15s;
+    }
+    .proj-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .skill-group {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.625rem;
+    }
+    .skill-list {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1.25rem;
+    }
+    .exp-period {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      padding-top: 2px;
+    }
+    .exp-role {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .exp-company {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .exp-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* CONTACT */
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 9px 16px;
+      border: 0.5px solid var(--border);
+      transition: all 0.15s;
+    }
+    .contact-link:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+    .contact-icon { font-size: 14px; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 5rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 580px) {
+      .nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .exp-period { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pf">
+
+    <nav class="nav">
+      <a class="nav-name" href="#">alex.chen</a>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#skills">skills</a>
+        <a href="#experience">resume</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">// software engineer</div>
+      <h1>building things<br><em>that actually work.</em></h1>
+      <p>I design and build scalable systems, clean APIs, and tools that developers love. Currently focused on distributed infrastructure and developer experience.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">view my work</a>
+        <a href="#contact" class="btn btn-ghost">get in touch</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-label">about</div>
+      <p class="about-text">I'm a software engineer with 5 years of experience building backend systems and developer tools. I care deeply about code quality, developer experience, and systems that scale gracefully under pressure. Outside of work, I contribute to open source projects and write about distributed systems.</p>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">projects</div>
+      <div class="projects-grid">
+        <a class="project-card" href="#">
+          <div class="proj-header"><span class="proj-name">Nexus Queue</span><span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">A distributed task queue with dead-letter handling, priority lanes, and a real-time dashboard. Handles 50k+ jobs/min in production.</p>
+          <div class="proj-tags"><span class="tag">Go</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span></div>
+        </a>
+        <a class="project-card" href="#">
+          <div class="proj-header"><span class="proj-name">Terraform Auditor</span><span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">CLI tool that diffs Terraform plans against security policies. Integrates with CI/CD pipelines, used by 200+ teams internally.</p>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span></div>
+        </a>
+        <a class="project-card" href="#">
+          <div class="proj-header"><span class="proj-name">LogLens</span><span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Structured log aggregator with fuzzy search, alerting, and a zero-config SDK for Node.js and Python services.</p>
+          <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">Elasticsearch</span><span class="tag">React</span></div>
+        </a>
+        <a class="project-card" href="#">
+          <div class="proj-header"><span class="proj-name">schema-diff</span><span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Open-source library to compare database schemas across migrations. 1.2k GitHub stars, 40k monthly npm downloads.</p>
+          <div class="proj-tags"><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">OSS</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-label">skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-list">Go<br>Python<br>TypeScript<br>SQL<br>Bash</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Infrastructure</div>
+          <div class="skill-list">Kubernetes<br>Terraform<br>AWS / GCP<br>Docker<br>Prometheus</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Systems</div>
+          <div class="skill-list">Distributed systems<br>Event-driven arch<br>REST / gRPC<br>PostgreSQL<br>Redis</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-label">experience</div>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-period">2022 — now</div>
+          <div>
+            <div class="exp-role">Senior Software Engineer</div>
+            <div class="exp-company">Acme Corp</div>
+            <div class="exp-desc">Led the redesign of the core job scheduling system, reducing p99 latency by 65%. Mentored 3 junior engineers and drove adoption of internal platform tooling.</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-period">2020 — 2022</div>
+          <div>
+            <div class="exp-role">Software Engineer</div>
+            <div class="exp-company">Startupco</div>
+            <div class="exp-desc">Built the observability stack from scratch — log ingestion, metrics pipeline, and alerting — supporting growth from 10 to 200 microservices.</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-period">2019 — 2020</div>
+          <div>
+            <div class="exp-role">Software Engineer I</div>
+            <div class="exp-company">Agency Inc.</div>
+            <div class="exp-desc">Developed REST APIs and internal tooling for client projects across fintech and logistics verticals.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">contact</div>
+      <div class="contact-row">
+        <a class="contact-link" href="mailto:alex@example.com">
+          <span class="contact-icon">✉</span> alex@example.com
+        </a>
+        <a class="contact-link" href="https://github.com/alexchen" target="_blank" rel="noopener">
+          <span class="contact-icon">⌁</span> github.com/alexchen
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/alexchen" target="_blank" rel="noopener">
+          <span class="contact-icon">◈</span> linkedin.com/in/alexchen
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>alex chen — software engineer</span>
+      <span>built with html &amp; css</span>
+    </footer>
+
+  </div>
+</body>
+</html>
